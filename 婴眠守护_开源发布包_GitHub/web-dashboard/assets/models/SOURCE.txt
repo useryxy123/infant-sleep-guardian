@@ -1,0 +1,5 @@
+Model: crib.glb
+Source: https://poly.pizza/m/4iV2yZ0wIf1
+Creator: Poly by Google
+License: CC-BY 3.0
+Used as the locally hosted crib asset for the Three.js infant bedside display.

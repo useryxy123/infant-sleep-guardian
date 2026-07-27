@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>婴眠守护 · 雷达生命体征看护台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css?v=20260724-cry-v4">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="side-nav" aria-label="主导航">
+      <div class="side-nav__brand" aria-hidden="true">
+        <span class="brand__mark"></span>
+      </div>
+
+      <nav class="side-nav__items">
+        <a class="side-nav__item is-active" href="#overview" data-page-target="overview">
+          <span class="nav-icon">⌂</span><small>总览</small>
+        </a>
+        <a class="side-nav__item" href="#vitals" data-page-target="vitals">
+          <span class="nav-icon">♥</span><small>体征</small>
+        </a>
+        <a class="side-nav__item" href="#trend" data-page-target="trend">
+          <span class="nav-icon">⌁</span><small>趋势</small>
+        </a>
+        <a class="side-nav__item" href="#waves" data-page-target="waves">
+          <span class="nav-icon">≋</span><small>波形</small>
+        </a>
+        <a class="side-nav__item" href="#events" data-page-target="events">
+          <span class="nav-icon">!</span><small>事件</small>
+        </a>
+        <a class="side-nav__item" href="#log" data-page-target="log">
+          <span class="nav-icon">▤</span><small>日志</small>
+        </a>
+      </nav>
+
+      <div class="side-nav__footer">
+        <span>V1</span>
+      </div>
+    </aside>
+
+    <section class="app-main">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand__logo" src="./assets/brand-lockup-v2.png" alt="婴眠守护 · Infant Sleep Guardian">
+        </div>
+
+        <div class="topbar__indicators" aria-label="系统状态">
+          <span id="modeIndicator" class="status-chip" data-state="live">
+            <i></i><b>实时数据</b>
+          </span>
+          <span id="radarIndicator" class="status-chip" data-state="offline">
+            <i></i><b>雷达未连接</b>
+          </span>
+          <span id="cloudIndicator" class="status-chip" data-state="offline">
+            <i></i><b>云端未连接</b>
+          </span>
+          <button id="settingsBtn" class="icon-button" type="button" title="设备设置" aria-label="打开设备设置">⚙</button>
+        </div>
+      </header>
+
+      <div class="main-content">
+        <section id="overview" class="page-view is-active" data-page="overview" aria-labelledby="overviewTitle">
+          <article class="hero-card">
+            <div class="hero-card__shade"></div>
+            <div class="hero-copy-block">
+              <div class="hero-title-lockup">
+                <p class="eyebrow">INFANT SLEEP GUARDIAN · 智能看护中枢</p>
+                <h1 id="overviewTitle">婴眠守护</h1>
+                <span>智能婴儿睡眠监护系统</span>
+              </div>
+              <p class="hero-copy">毫米波雷达非接触式记录呼吸、心率与体动，让重要变化清晰可见，让每一次夜间看护更安心。</p>
+
+              <div class="guardian-console">
+                <div class="guardian-console__primary">
+                  <div class="status-pill" id="validPill">
+                    <span class="pulse-dot"></span>
+                    <span class="status-pill__copy"><small>当前守护状态</small><strong id="validText">等待连接</strong></span>
+                  </div>
+                  <span class="sleep-position"><small>睡姿</small><b id="heroPostureValue">等待模型</b><em id="heroPostureConfidence">--</em></span>
+                </div>
+
+                <div class="hero-vitals" aria-label="实时生命体征摘要">
+                  <article class="hero-vital hero-vital--breath">
+                    <span>≈</span><div><small>呼吸率</small><strong><b data-mirror-source="breathValue">--</b><em>次/分</em></strong></div>
+                  </article>
+                  <article class="hero-vital hero-vital--heart">
+                    <span>♥</span><div><small>心率</small><strong><b data-mirror-source="heartValue">--</b><em>bpm</em></strong></div>
+                  </article>
+                  <article class="hero-vital hero-vital--motion">
+                    <span>∿</span><div><small>体动</small><strong><b data-mirror-source="moveValue">--</b><em>级</em></strong></div>
+                  </article>
+                </div>
+
+                <div class="hero-diagnostics" aria-label="采样诊断信息">
+                  <span>样本 <b id="sampleCountHero">0</b></span>
+                  <span>有效率 <b id="validRateHero">--</b></span>
+                  <span>趋势平滑 <b id="heroSmoothValue">68%</b></span>
+                  <em>本地实时分析</em>
+                </div>
+              </div>
+
+              <div class="guardian-actions" aria-label="监护数据操作">
+                <button id="heroConnectBtn" class="hero-action hero-action--primary" type="button">
+                  <span aria-hidden="true">↗</span>连接雷达
+                </button>
+                <button id="heroDemoBtn" class="hero-action" type="button">
+                  <span aria-hidden="true">●</span>查看演示数据
+                </button>
+                <span class="guardian-actions__hint">连接后开始记录实时体征</span>
+              </div>
+            </div>
+            <div class="hero-art-status hero-art-status--top"><i></i><span>非接触探测</span><b>60 GHz</b></div>
+            <div class="hero-art-status hero-art-status--bottom"><i>◎</i><span id="heroFaceValue">等待姿态模型</span><b data-mirror-source="heroPostureValue">等待模型</b></div>
+          </article>
+
+          <section class="overview-data" aria-label="核心监测数据">
+            <header class="section-heading">
+              <div>
+                <p>LIVE MONITORING · 当前状态</p>
+                <h2>核心生命体征</h2>
+              </div>
+              <span class="section-heading__live"><i></i>数据随雷达采样实时更新</span>
+            </header>
+
+            <div class="overview-grid">
+              <div class="vital-band">
+                <article class="metric-card metric-card--breath" data-card-index="01">
+                  <div class="metric-card__head"><span class="metric-icon">≈</span><span><b>呼吸率</b><small>RESPIRATION</small></span><em><i></i>实时</em></div>
+                  <div class="metric-card__value"><strong id="breathValue">--</strong><em>次/分</em></div>
+                  <p id="breathHint">等待数据</p>
+                  <div class="metric-card__monitor" aria-hidden="true">
+                    <span class="metric-card__monitor-label">LIVE SIGNAL</span>
+                    <svg class="metric-card__trace" viewBox="0 0 180 38"><path d="M2 24 C17 8 34 8 49 24 S81 40 96 24 S128 8 143 24 S169 36 178 21"/></svg>
+                    <i class="metric-card__sweep"></i>
+                  </div>
+                  <div class="metric-card__foot"><span>采样强度</span><div class="metric-progress"><i id="breathBar"></i></div><em>SYNC</em></div>
+                </article>
+
+                <article class="metric-card metric-card--heart" data-card-index="02">
+                  <div class="metric-card__head"><span class="metric-icon">♥</span><span><b>心率</b><small>HEART RATE</small></span><em><i></i>实时</em></div>
+                  <div class="metric-card__value"><strong id="heartValue">--</strong><em>bpm</em></div>
+                  <p id="heartHint">等待数据</p>
+                  <div class="metric-card__monitor" aria-hidden="true">
+                    <span class="metric-card__monitor-label">LIVE SIGNAL</span>
+                    <svg class="metric-card__trace" viewBox="0 0 180 38"><path d="M2 25 L29 25 L38 22 L51 25 L62 24 L69 8 L78 35 L87 21 L97 25 L122 25 C139 24 154 20 178 23"/></svg>
+                    <i class="metric-card__sweep"></i>
+                  </div>
+                  <div class="metric-card__foot"><span>采样强度</span><div class="metric-progress"><i id="heartBar"></i></div><em>SYNC</em></div>
+                </article>
+
+                <article class="metric-card metric-card--distance" data-card-index="03">
+                  <div class="metric-card__head"><span class="metric-icon">↔</span><span><b>探测距离</b><small>DETECTION RANGE</small></span><em><i></i>连续</em></div>
+                  <div class="metric-card__value"><strong id="distanceValue">--</strong><em>cm</em></div>
+                  <p id="presenceText">未连接</p>
+                  <div class="metric-card__monitor" aria-hidden="true">
+                    <span class="metric-card__monitor-label">RANGE TRACK</span>
+                    <svg class="metric-card__trace" viewBox="0 0 180 38"><path d="M2 27 L26 27 L39 23 L61 25 L78 19 L99 21 L117 16 L141 19 L157 14 L178 16"/></svg>
+                    <i class="metric-card__sweep"></i>
+                  </div>
+                  <div class="metric-card__foot"><span>测距置信</span><div class="metric-progress"><i id="distanceBar"></i></div><em>TRACK</em></div>
+                </article>
+
+                <article class="metric-card metric-card--motion" data-card-index="04">
+                  <div class="metric-card__head"><span class="metric-icon">∿</span><span><b>体动强度</b><small>BODY MOTION</small></span><em><i></i>低干扰</em></div>
+                  <div class="metric-card__value"><strong id="moveValue">--</strong><em>级</em></div>
+                  <p id="moveHint">保持安静更稳定</p>
+                  <div class="metric-card__monitor" aria-hidden="true">
+                    <span class="metric-card__monitor-label">MOTION TRACE</span>
+                    <svg class="metric-card__trace" viewBox="0 0 180 38"><path d="M2 25 C19 24 27 20 42 24 S66 29 80 23 L92 16 L104 27 C119 29 132 21 147 23 S165 27 178 21"/></svg>
+                    <i class="metric-card__sweep"></i>
+                  </div>
+                  <div class="metric-card__foot"><span>动作幅度</span><div class="metric-progress"><i id="moveBar"></i></div><em>CALM</em></div>
+                </article>
+              </div>
+
+              <aside class="confidence-card">
+                <div class="confidence-card__head">
+                  <div><p>SIGNAL QUALITY · 信号质量</p><h2>数据可信度</h2></div>
+                  <span id="qualityBadge">--</span>
+                </div>
+                <div class="confidence-body">
+                  <div class="confidence-gauge">
+                    <canvas id="confidenceGauge" width="240" height="240"></canvas>
+                    <strong id="confidenceValue">--</strong>
+                  </div>
+                  <p id="confidenceHint">等待雷达波形</p>
+                </div>
+                <div class="signal-list">
+                  <div><span><i></i>呼吸波形</span><b id="breathSignal">待确认</b></div>
+                  <div><span><i></i>心率波形</span><b id="heartSignal">待确认</b></div>
+                  <div><span><i></i>距离状态</span><b id="distanceSignal">待确认</b></div>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <details class="progressive-panel overview-more">
+            <summary>
+              <span class="overview-more__title"><i>＋</i><span><small>ENVIRONMENT · 环境感知</small><strong>更多实时数据</strong></span></span>
+              <span class="overview-more__preview">
+                <b>噪声 <i data-mirror-source="heroNoiseValue">--</i> dB</b>
+                <b>温度 <i data-mirror-source="heroTempValue">--</i> ℃</b>
+                <b>空气 <i data-mirror-source="heroAirValue">--</i></b>
+                <em aria-hidden="true">⌄</em>
+              </span>
+            </summary>
+            <div class="overview-more__grid">
+              <article class="mini-data-card"><span class="mini-data-card__icon">≋</span><div><span>环境噪声</span><small>ROOM NOISE</small></div><strong data-mirror-source="heroNoiseValue">--</strong><em>dB</em></article>
+              <article class="mini-data-card"><span class="mini-data-card__icon">◌</span><div><span>哭闹识别</span><small>CRY DETECTION</small></div><strong data-mirror-source="heroCryValue">--</strong><em data-mirror-source="heroCryConfidence">--</em></article>
+              <article class="mini-data-card"><span class="mini-data-card__icon">°</span><div><span>温度</span><small>TEMPERATURE</small></div><strong data-mirror-source="heroTempValue">--</strong><em>℃</em></article>
+              <article class="mini-data-card"><span class="mini-data-card__icon">◒</span><div><span>湿度</span><small>HUMIDITY</small></div><strong data-mirror-source="heroHumValue">--</strong><em>%RH</em></article>
+              <article class="mini-data-card"><span class="mini-data-card__icon">✦</span><div><span>空气状态</span><small>AIR QUALITY</small></div><strong data-mirror-source="heroAirValue">--</strong><em data-mirror-source="heroAirLevel">--</em></article>
+            </div>
+          </details>
+
+        </section>
+
+        <section id="vitals" class="page-view" data-page="vitals" aria-labelledby="vitalsTitle" hidden>
+          <header class="page-heading vitals-heading">
+            <div>
+              <p>AI SLEEP GUARDIAN · 实时床位 01</p>
+              <h1 id="vitalsTitle">生命体征监护</h1>
+            </div>
+            <div class="vitals-heading__summary" aria-label="当前监测状态">
+              <span class="vitals-heading__live"><i></i>LIVE</span>
+              <div><b data-mirror-source="validText">等待连接</b><small>60 GHz 毫米波 · 无接触守护</small></div>
+            </div>
+          </header>
+
+          <div class="vitals-dashboard">
+            <img class="vitals-dashboard__art" src="./assets/vitals-sleeping-baby-3d.png" alt="" aria-hidden="true">
+            <div class="vitals-dashboard__veil" aria-hidden="true"></div>
+            <div class="vitals-stage-meta vitals-stage-meta--left"><i></i><span>婴儿已在床</span></div>
+            <div class="vitals-stage-meta vitals-stage-meta--right"><span data-mirror-source="heroFaceValue">等待姿态模型</span><b data-mirror-source="heroPostureValue">等待模型</b></div>
+
+            <div class="vitals-readouts vitals-readouts--left">
+              <article class="body-readout body-readout--heart">
+                <header>
+                  <span class="body-readout__icon">♥</span>
+                  <span class="body-readout__label"><b>心率</b><small>HEART RATE</small></span>
+                </header>
+                <strong><b id="heroHeartValue">--</b><em>bpm</em></strong>
+                <div class="body-readout__footer"><span><i></i>雷达微动心率</span><small>实时</small></div>
+                <svg class="body-readout__trend" viewBox="0 0 120 42" aria-hidden="true"><path d="M2 30 C12 29 16 28 22 30 S35 32 41 27 L48 28 L53 13 L59 35 L65 25 L72 28 C82 31 89 24 98 27 S109 29 118 21"/></svg>
+              </article>
+              <article class="body-readout body-readout--breath">
+                <header>
+                  <span class="body-readout__icon">≈</span>
+                  <span class="body-readout__label"><b>呼吸率</b><small>RESPIRATION</small></span>
+                </header>
+                <strong><b id="heroBreathValue">--</b><em>次/分</em></strong>
+                <div class="body-readout__footer"><span><i></i>胸腹呼吸节律</span><small>稳定</small></div>
+                <svg class="body-readout__trend" viewBox="0 0 120 42" aria-hidden="true"><path d="M2 27 C12 14 21 14 30 27 S49 40 59 27 S77 14 87 27 S106 40 118 27"/></svg>
+              </article>
+            </div>
+
+            <figure class="vitals-body-monitor">
+              <div id="vitalsBodyScene" class="vitals-body-scene" role="img" aria-label="三维婴儿睡眠与生命体征动态映射">
+                <div class="vitals-scan-field" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="vital-anchor vital-anchor--heart" aria-hidden="true">
+                  <span class="vital-anchor__pulse"></span>
+                  <span class="vital-anchor__core">♥</span>
+                  <span class="vital-anchor__tag"><small>心搏追踪</small><b data-mirror-source="heroHeartValue">--</b></span>
+                </div>
+                <div class="vital-anchor vital-anchor--breath" aria-hidden="true">
+                  <span class="vital-anchor__pulse"></span>
+                  <span class="vital-anchor__core">≈</span>
+                  <span class="vital-anchor__tag"><small>呼吸起伏</small><b data-mirror-source="heroBreathValue">--</b></span>
+                </div>
+              </div>
+              <figcaption class="vitals-body-monitor__status">
+                <span class="vitals-body-monitor__signal"></span>
+                <div><small>卧床映射状态</small><b data-mirror-source="validText">等待连接</b></div>
+                <em>持续监测中</em>
+              </figcaption>
+            </figure>
+
+            <div class="vitals-readouts vitals-readouts--right">
+              <article class="body-readout body-readout--distance">
+                <header>
+                  <span class="body-readout__icon">↔</span>
+                  <span class="body-readout__label"><b>探测距离</b><small>RANGE</small></span>
+                </header>
+                <strong><b id="heroDistanceValue">--</b><em>cm</em></strong>
+                <div class="body-readout__footer"><span><i></i>目标距离</span><small>连续</small></div>
+                <svg class="body-readout__trend" viewBox="0 0 120 42" aria-hidden="true"><path d="M2 29 L18 29 L25 26 L40 27 L52 23 L68 25 L80 20 L95 22 L104 18 L118 19"/></svg>
+              </article>
+              <article class="body-readout body-readout--motion">
+                <header>
+                  <span class="body-readout__icon">∿</span>
+                  <span class="body-readout__label"><b>体动强度</b><small>BODY MOTION</small></span>
+                </header>
+                <strong><b id="heroMoveValue">--</b><em>级</em></strong>
+                <div class="body-readout__footer"><span><i></i>睡眠体动幅度</span><small>低</small></div>
+                <svg class="body-readout__trend" viewBox="0 0 120 42" aria-hidden="true"><path d="M2 28 C16 28 20 25 31 28 S47 31 56 27 L65 22 L73 29 C84 30 91 26 101 27 S110 29 118 25"/></svg>
+              </article>
+            </div>
+
+            <div class="vitals-assurance" aria-label="监测能力">
+              <span><i>◎</i><b>非接触监测</b></span>
+              <span><i>⌁</i><b>呼吸微动识别</b></span>
+              <span><i>◇</i><b>本地实时分析</b></span>
+            </div>
+          </div>
+
+          <details class="progressive-panel vitals-secondary">
+            <summary>
+              <span class="vitals-secondary__heading"><i>＋</i><span><small>环境与声音感知</small><strong>其他传感器</strong></span></span>
+              <span class="vitals-secondary__summary">噪声、哭闹、温湿度与空气质量<i aria-hidden="true">⌄</i></span>
+            </summary>
+            <div class="vitals-secondary__grid">
+              <article><span class="sensor-icon">≋</span><div><span>环境噪声</span><small>ROOM NOISE</small></div><strong><b id="heroNoiseValue">--</b><em>dB</em></strong></article>
+              <article><span class="sensor-icon">◌</span><div><span>哭闹识别</span><small>CRY DETECTION</small></div><strong><b id="heroCryValue">--</b><em id="heroCryConfidence">--</em></strong></article>
+              <article><span class="sensor-icon">°</span><div><span>温度</span><small>TEMPERATURE</small></div><strong><b id="heroTempValue">--</b><em>℃</em></strong></article>
+              <article><span class="sensor-icon">◒</span><div><span>湿度</span><small>HUMIDITY</small></div><strong><b id="heroHumValue">--</b><em>%RH</em></strong></article>
+              <article><span class="sensor-icon">✦</span><div><span>空气状态</span><small>AIR QUALITY</small></div><strong><b id="heroAirValue">--</b><em id="heroAirLevel">--</em></strong></article>
+            </div>
+          </details>
+        </section>
+
+        <section id="trend" class="page-view" data-page="trend" aria-labelledby="trendTitle" hidden>
+          <header class="page-heading trend-heading">
+            <div><p>MONITORING TREND · 监测趋势</p><h1 id="trendTitle">呼吸率与心率趋势</h1></div>
+            <div class="trend-heading__meta">
+              <span><i></i>原始值 + 平滑趋势</span>
+              <span><b data-mirror-source="sampleCountHero">0</b> 条样本</span>
+            </div>
+          </header>
+
+          <div class="trend-layout">
+            <section class="panel chart-panel">
+              <div class="trend-kpis">
+                <article class="trend-kpi trend-kpi--breath">
+                  <div class="trend-kpi__head"><span>≈</span><div><small>RESPIRATION</small><b>当前呼吸率</b></div><em>LIVE</em></div>
+                  <strong><b data-mirror-source="breathValue">--</b><i>次/分</i></strong>
+                  <p><i></i>呼吸通道持续采样</p>
+                </article>
+                <article class="trend-kpi trend-kpi--heart">
+                  <div class="trend-kpi__head"><span>♥</span><div><small>HEART RATE</small><b>当前心率</b></div><em>LIVE</em></div>
+                  <strong><b data-mirror-source="heartValue">--</b><i>bpm</i></strong>
+                  <p><i></i>心率通道持续采样</p>
+                </article>
+                <article class="trend-kpi trend-kpi--state">
+                  <div class="trend-kpi__head"><span>⌁</span><div><small>ANALYSIS STATUS</small><b>趋势分析状态</b></div></div>
+                  <strong><b data-mirror-source="validText">等待连接</b></strong>
+                  <p><i></i>趋势平滑 <b data-mirror-source="heroSmoothValue">68%</b></p>
+                </article>
+              </div>
+
+              <div class="panel-head trend-chart-head">
+                <div><p>REAL-TIME CURVE · 实时曲线</p><h2>生命体征趋势</h2></div>
+                <div class="legend"><span><i class="legend-heart"></i>心率</span><span><i class="legend-breath"></i>呼吸率</span><span><i class="legend-raw"></i>原始值</span></div>
+              </div>
+              <div class="chart-shell is-loading">
+                <canvas id="trendChart" width="1280" height="560"></canvas>
+                <div class="chart-skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="chart-empty"><strong>等待有效数据</strong><span>连接雷达或开启演示数据后显示趋势</span></div>
+                <div id="trendTooltip" class="chart-tooltip" role="status"></div>
+              </div>
+              <footer class="trend-chart-footer">
+                <span><i></i>采样点 <b data-mirror-source="sampleCountHero">0</b></span>
+                <span>呼吸 / 心率双通道时间轴</span>
+                <em>LOCAL ANALYSIS</em>
+              </footer>
+            </section>
+
+            <section class="panel stats-panel">
+              <div class="panel-head stats-panel__head">
+                <div><p>SESSION OVERVIEW · 本次记录</p><h2>监测统计</h2></div>
+                <span class="session-clock"><i></i><b id="sessionTime">00:00</b></span>
+              </div>
+
+              <div class="stats-primary">
+                <article class="stats-card stats-card--breath"><span><i>≈</i>平均呼吸</span><strong id="avgBreath">--</strong><em>RESP AVG</em></article>
+                <article class="stats-card stats-card--heart"><span><i>♥</i>平均心率</span><strong id="avgHeart">--</strong><em>HEART AVG</em></article>
+              </div>
+
+              <div class="stats-section-label"><span>波动区间</span><small>SESSION RANGE</small></div>
+              <div class="stats-ranges">
+                <article><span>呼吸范围</span><strong id="rangeBreath">--</strong><em>次/分</em></article>
+                <article><span>心率范围</span><strong id="rangeHeart">--</strong><em>bpm</em></article>
+              </div>
+
+              <div class="stats-section-label"><span>辅助指标</span><small>SUPPORTING DATA</small></div>
+              <div class="stats-support">
+                <article><span>平均距离</span><strong id="avgDistance">--</strong><i>↔</i></article>
+                <article><span>平均体动</span><strong id="avgMove">--</strong><i>∿</i></article>
+              </div>
+
+              <div class="trend-session-note">
+                <div><span><i></i>本地会话数据窗口</span><b>LOCAL</b></div>
+                <p>统计结果随有效样本持续刷新，原始采样与平滑曲线同步保留。</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="waves" class="page-view" data-page="waves" aria-labelledby="wavesTitle" hidden>
+          <header class="page-heading wave-heading">
+            <div><p>RAW RADAR SIGNAL · 雷达微动</p><h1 id="wavesTitle">实时波形</h1></div>
+            <div class="wave-heading__meta"><span><i></i>原始通道视图</span><b>呼吸 / 心率双通道</b></div>
+          </header>
+
+          <section class="wave-workspace" aria-label="原始微动信号监护">
+            <div class="wave-grid">
+              <article class="wave-channel wave-channel--breath">
+                <header class="wave-channel__head">
+                  <div class="wave-channel__identity"><span>≈</span><div><small>CHANNEL 01 · RESPIRATION</small><h2>呼吸原始信号</h2></div></div>
+                  <div class="wave-channel__reading"><small>PEAK AMPLITUDE</small><strong id="breathAmp">--</strong></div>
+                  <span class="wave-channel__status"><i></i><b data-mirror-source="breathSignal">待确认</b></span>
+                </header>
+                <div class="wave-canvas-shell">
+                  <span class="wave-axis-label wave-axis-label--top">+ PEAK</span>
+                  <span class="wave-axis-label wave-axis-label--zero">0 BASE</span>
+                  <span class="wave-axis-label wave-axis-label--bottom">− PEAK</span>
+                  <canvas id="breathWaveChart" width="620" height="240"></canvas>
+                  <i class="wave-scan-cursor" aria-hidden="true"></i>
+                  <div class="wave-time-scale" aria-hidden="true"><span>EARLIER</span><i></i><i></i><i></i><span>NOW</span></div>
+                </div>
+                <footer class="wave-channel__foot"><span><i></i>原始呼吸微动通道</span><span>窗口幅度 <b id="breathWindowAmp">--</b></span><em>CH · 01</em></footer>
+              </article>
+
+              <article class="wave-channel wave-channel--heart">
+                <header class="wave-channel__head">
+                  <div class="wave-channel__identity"><span>♥</span><div><small>CHANNEL 02 · HEART MOTION</small><h2>心率原始信号</h2></div></div>
+                  <div class="wave-channel__reading"><small>PEAK AMPLITUDE</small><strong id="heartAmp">--</strong></div>
+                  <span class="wave-channel__status"><i></i><b data-mirror-source="heartSignal">待确认</b></span>
+                </header>
+                <div class="wave-canvas-shell">
+                  <span class="wave-axis-label wave-axis-label--top">+ PEAK</span>
+                  <span class="wave-axis-label wave-axis-label--zero">0 BASE</span>
+                  <span class="wave-axis-label wave-axis-label--bottom">− PEAK</span>
+                  <canvas id="heartWaveChart" width="620" height="240"></canvas>
+                  <i class="wave-scan-cursor" aria-hidden="true"></i>
+                  <div class="wave-time-scale" aria-hidden="true"><span>EARLIER</span><i></i><i></i><i></i><span>NOW</span></div>
+                </div>
+                <footer class="wave-channel__foot"><span><i></i>原始心率微动通道</span><span>窗口幅度 <b id="heartWindowAmp">--</b></span><em>CH · 02</em></footer>
+              </article>
+            </div>
+
+            <div class="wave-diagnostics" aria-label="通道诊断">
+              <div class="wave-diagnostics__title"><span>CHANNEL DIAGNOSTICS</span><strong>通道诊断</strong></div>
+              <div class="wave-diagnostic wave-diagnostic--breath"><span><i></i>呼吸波形</span><b data-mirror-source="breathSignal">待确认</b></div>
+              <div class="wave-diagnostic wave-diagnostic--heart"><span><i></i>心率波形</span><b data-mirror-source="heartSignal">待确认</b></div>
+              <div class="wave-diagnostic"><span><i></i>数据窗口</span><b>滚动刷新</b></div>
+              <div class="wave-diagnostic"><span><i></i>分析位置</span><b>本地端</b></div>
+            </div>
+          </section>
+        </section>
+
+        <section id="events" class="page-view" data-page="events" aria-labelledby="eventsTitle" hidden>
+          <header class="page-heading">
+            <div><p>看护记录</p><h1 id="eventsTitle">状态时间线</h1></div>
+            <span id="eventCount">0</span>
+          </header>
+          <section class="panel events-panel"><div id="eventList" class="event-list"></div></section>
+        </section>
+
+        <section id="log" class="page-view" data-page="log" aria-labelledby="logTitle" hidden>
+          <header class="page-heading">
+            <div><p>设备输出</p><h1 id="logTitle">串口日志</h1></div>
+            <button id="clearLogBtn" class="btn btn--small" type="button">清空</button>
+          </header>
+          <section class="panel cry-debug-panel" aria-label="婴儿哭闹模型调试">
+            <div class="cry-debug-panel__head">
+              <div>
+                <p>BABY CRY MODEL</p>
+                <h2>婴儿哭闹识别数据</h2>
+              </div>
+              <span id="cryDebugStatus" class="cry-status-badge is-calm">未检测到哭闹</span>
+            </div>
+
+            <div class="cry-debug-grid">
+              <article class="cry-debug-card cry-debug-card--raw">
+                <span>原始 crystatus</span>
+                <code id="cryDebugRaw">--</code>
+                <small>#cryDetected#babyCryConfidence#noiseDb#speechConfidence#speechVeto#</small>
+              </article>
+              <article class="cry-debug-card">
+                <span>宝宝哭闹置信度</span>
+                <strong id="cryDebugConfidence">--</strong>
+                <small>达到 84% 且稳定后报警</small>
+              </article>
+              <article class="cry-debug-card">
+                <span>成人说话置信度</span>
+                <strong id="cryDebugSpeech">--</strong>
+                <small>高于 10% 时可能触发拦截</small>
+              </article>
+              <article class="cry-debug-card">
+                <span>语音拦截状态</span>
+                <strong id="cryDebugVeto">--</strong>
+                <small>用于过滤成人说话误报</small>
+              </article>
+              <article class="cry-debug-card">
+                <span>声音强度</span>
+                <strong id="cryDebugModelReady">--</strong>
+                <small>模型 ON 才会输出哭闹 / 说话置信度</small>
+              </article>
+              <article class="cry-debug-card">
+                <span>稳定判断窗口</span>
+                <strong id="cryDebugRecent">--</strong>
+                <small>最近 4 次中至少 3 次通过才报警</small>
+              </article>
+              <article class="cry-debug-card">
+                <span>声音强度</span>
+                <strong id="cryDebugDiag">--</strong>
+                <small>-1 PSRAM / -3 memory / -4 -5 tensor</small>
+              </article>
+              <article class="cry-debug-card">
+                <span>声音强度</span>
+                <strong id="cryDebugNoise">--</strong>
+                <small>来自 INMP441 麦克风</small>
+              </article>
+              <article class="cry-debug-card">
+                <span>更新时间</span>
+                <strong id="cryDebugTime">--</strong>
+                <small id="cryDebugHint">等待 crystatus 数据。</small>
+              </article>
+            </div>
+
+            <div class="cry-history">
+              <div class="cry-history__title">
+                <span>最近 6 次云端记录</span>
+                <em>YES 表示已经判定为哭闹</em>
+              </div>
+              <ul id="cryDebugHistory">
+                <li><span>--</span><code>等待 crystatus</code><b>--</b><em>--</em></li>
+              </ul>
+            </div>
+          </section>
+          <section class="panel log-panel"><pre id="logBox" class="log-box"></pre></section>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="settingsDrawer" class="settings-drawer" aria-hidden="true" aria-labelledby="settingsTitle">
+    <header>
+      <div><p>设备管理</p><h2 id="settingsTitle">设备设置</h2></div>
+      <button id="settingsCloseBtn" class="icon-button" type="button" title="关闭设置" aria-label="关闭设备设置">×</button>
+    </header>
+    <div class="settings-copy">设备连接与数据显示参数</div>
+    <div class="actions">
+      <button id="connectBtn" class="btn btn--primary" type="button"><span class="btn-icon">↗</span>连接雷达串口</button>
+      <button id="demoBtn" class="btn" type="button"><span class="btn-icon">●</span>演示数据</button>
+      <label class="smooth-control"><span>趋势平滑</span><input id="smoothRange" type="range" min="0" max="100" value="68"><b id="smoothValue">68%</b></label>
+    </div>
+  </aside>
+
+  <script src="./posture-demo.js?v=20260728-v1"></script>
+  <script src="./app.js?v=20260728-posture-demo-v1"></script>
+  <script src="./ui.js?v=20260718-bemfa-v1"></script>
+  <script src="./vitals-3d.js?v=20260718-bemfa-v1"></script>
+</body>
+</html>

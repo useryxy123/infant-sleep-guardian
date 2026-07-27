@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="640" viewBox="0 0 1800 640" role="img" aria-labelledby="title desc">
+  <title id="title">婴眠守护团队横向标志</title>
+  <desc id="desc">婴眠守护图形标志与中英文团队名称组合</desc>
+  <defs>
+    <linearGradient id="h-badge" x1="80" y1="40" x2="560" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#102F50"/>
+      <stop offset="1" stop-color="#07182D"/>
+    </linearGradient>
+    <linearGradient id="h-shield" x1="160" y1="120" x2="500" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76DDE3"/>
+      <stop offset="0.58" stop-color="#56AEDD"/>
+      <stop offset="1" stop-color="#5885C7"/>
+    </linearGradient>
+    <linearGradient id="h-blanket" x1="210" y1="320" x2="440" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B8F0E4"/>
+      <stop offset="1" stop-color="#6FC8D5"/>
+    </linearGradient>
+    <linearGradient id="h-moon" x1="390" y1="165" x2="470" y2="245" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE59A"/>
+      <stop offset="1" stop-color="#FFC963"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(32 32) scale(.5625)">
+    <rect x="74" y="74" width="876" height="876" rx="238" fill="url(#h-badge)"/>
+    <rect x="91" y="91" width="842" height="842" rx="222" fill="none" stroke="#77CDE8" stroke-opacity="0.24" stroke-width="8"/>
+    <path fill="url(#h-shield)" fill-rule="evenodd" d="M512 150 820 258l-31 318c-17 169-123 260-277 316-154-56-260-147-277-316l-31-318L512 150Zm0 94-219 77 24 246c12 122 82 192 195 238 113-46 183-116 195-238l24-246-219-77Z"/>
+    <path d="M337 590c50-56 116-85 199-85 85 0 151 28 198 84v84H337v-83Z" fill="#164466"/>
+    <rect x="309" y="636" width="427" height="82" rx="41" fill="#2B6687"/>
+    <rect x="337" y="650" width="371" height="42" rx="21" fill="#A7DFDB" fill-opacity="0.28"/>
+    <circle cx="421" cy="500" r="70" fill="#FFDDA8"/>
+    <path d="M357 493c8-48 34-74 76-74 34 0 60 18 75 54-32-15-57-17-77-8-25 11-49 21-74 28Z" fill="#304F6F"/>
+    <circle cx="391" cy="513" r="7" fill="#8E684E"/>
+    <path d="M394 559c44-48 100-67 168-56 60 9 108 40 144 91-29 63-86 95-170 95-88 0-145-35-170-105 8-9 18-17 28-25Z" fill="url(#h-blanket)"/>
+    <path d="M461 546c42 11 79 34 111 70 18 20 34 42 46 66-31 7-62 10-93 7-19-53-41-101-64-143Z" fill="#E9FBF6" fill-opacity="0.48"/>
+    <ellipse cx="458" cy="573" rx="30" ry="18" fill="#FFDDA8" transform="rotate(18 458 573)"/>
+    <circle cx="695" cy="310" r="63" fill="url(#h-moon)"/>
+    <circle cx="720" cy="286" r="63" fill="#0C2744"/>
+    <path d="m651 383 9 22 23 9-23 9-9 22-9-22-23-9 23-9 9-22Z" fill="#FFE59A"/>
+    <path d="m744 425 6 14 14 6-14 6-6 14-6-14-14-6 14-6 6-14Z" fill="#73EAD9"/>
+  </g>
+
+  <g transform="translate(675 0)">
+    <text x="0" y="296" fill="#F4F8FC" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="150" font-weight="750">婴眠守护</text>
+    <rect x="4" y="340" width="106" height="10" rx="5" fill="#FFD36C"/>
+    <text x="0" y="430" fill="#A9BDD0" font-family="Inter, 'Microsoft YaHei', sans-serif" font-size="46" font-weight="600">INFANT SLEEP GUARDIAN</text>
+    <text x="0" y="500" fill="#73EAD9" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="600">非接触式生命体征监护团队</text>
+  </g>
+</svg>
