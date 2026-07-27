@@ -1,0 +1,11 @@
+config.h
+config.js
+.env
+.env.*
+!.env.example
+project.private.config.json
+*.log
+*.mp4
+*.pptx
+*.pdf
+node_modules/
