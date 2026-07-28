@@ -4,8 +4,35 @@ config.js
 .env.*
 !.env.example
 project.private.config.json
+project.config.json
 *.log
 *.mp4
 *.pptx
 *.pdf
 node_modules/
+
+# Private child/family data and local model-development environments
+data_sources/
+data/
+*.wav
+*.ogg
+*.flac
+*.mp3
+*.m4a
+*.pyc
+__pycache__/
+.venv/
+venv/
+
+# Device and cloud configuration
+wifi_secrets.h
+wifi_secrets.*.h
+arduino_config.h
+*.local.json
+
+# Large third-party model binaries are distributed through a model release,
+# never committed into the source repository.
+*.rkllm
+*.onnx
+*.pt
+*.pth
