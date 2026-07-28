@@ -1,0 +1,10 @@
+{
+  "artifact": "QwenPaw-Flash-2B-empathy-v22-home-merged-64cal_W8A8_RK3588_ctx2048.rkllm",
+  "target_platform": "RK3588",
+  "quantization": "W8A8",
+  "max_context": 2048,
+  "bytes": 2936499444,
+  "sha256": "ee552aef2d10aebd56d7321e7c0dd6c4282c193f93b9978d0abda036863af155",
+  "distribution": "Release asset or model hub after upstream-license review",
+  "contains_personal_data": false
+}

@@ -1,0 +1,55 @@
+# ESP32-S3 Multi-Sensor Hub 项目配置
+# 适用于 ESP32-S3-DevKitC-1 (N16R8)
+
+# ======================
+# 目标芯片配置
+# ======================
+CONFIG_IDF_TARGET="esp32s3"
+
+# ======================
+# Flash 配置 (16MB)
+# ======================
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# 给本地推理和后续网关通信留足 app 空间
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+# ======================
+# PSRAM 配置 (8MB Octal)
+# ======================
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+
+# ======================
+# CPU 配置
+# ======================
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# ======================
+# 控制台配置
+# ======================
+# 产品固件释放 UART0 给处理板和网关板通信；日志不输出到 UART0。
+CONFIG_ESP_CONSOLE_NONE=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+# CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG is not set
+# CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG is not set
+
+# ======================
+# FreeRTOS 配置
+# ======================
+CONFIG_FREERTOS_HZ=1000
+CONFIG_FREERTOS_UNICORE=y
+
+# ======================
+# 日志配置
+# ======================
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_DEFAULT_LEVEL=3
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_PTHREAD_TASK_STACK_SIZE_DEFAULT=8192

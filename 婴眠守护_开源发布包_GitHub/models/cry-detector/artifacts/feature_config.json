@@ -1,0 +1,18 @@
+{
+  "sample_rate_hz": 16000,
+  "window_samples": 16000,
+  "window_ms": 1000,
+  "inference_hop_ms": 500,
+  "stft_frame_length": 400,
+  "stft_frame_step": 160,
+  "fft_length": 512,
+  "mel_bins": 40,
+  "lower_hz": 80.0,
+  "upper_hz": 3800.0,
+  "feature_shape": [
+    98,
+    40,
+    1
+  ],
+  "normalization": "per-window log-mel mean/std"
+}

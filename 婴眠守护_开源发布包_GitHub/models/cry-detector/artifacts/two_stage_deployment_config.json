@@ -1,0 +1,18 @@
+{
+  "feature_config": "models/feature_config.json",
+  "cry_model": {
+    "path": "models/baby_cry_mfe_int8.tflite",
+    "probability_threshold": 0.84,
+    "quantized_output_threshold": 87
+  },
+  "speech_veto_model": {
+    "path": "models/speech_veto_int8.tflite",
+    "probability_threshold": 0.785,
+    "quantized_output_threshold": 73,
+    "validation_constraint": "zero cry windows vetoed"
+  },
+  "window_decision": "cry_probability >= 0.84 and speech_probability < 0.785",
+  "temporal_trigger": "at least 3 positive windows among the latest 4",
+  "inference_hop_ms": 500,
+  "total_tflite_bytes": 47152
+}

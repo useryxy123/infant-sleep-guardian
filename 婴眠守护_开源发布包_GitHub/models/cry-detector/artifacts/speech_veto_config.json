@@ -1,0 +1,13 @@
+{
+  "speech_probability_threshold": 0.7850000000000004,
+  "threshold_selected_on": "validation speakers; zero cry-window veto constraint",
+  "quantized_output_threshold": 73,
+  "validation": {
+    "speech_recall": 0.9284467713787086,
+    "cry_window_veto_rate": 0.0
+  },
+  "parameters": 1929,
+  "epochs_completed": 25,
+  "model_bytes": 12320,
+  "model_sha256": "338206ba5b77997ca3a654962db17ecb07de898762837d6f711d2a0918211de3"
+}

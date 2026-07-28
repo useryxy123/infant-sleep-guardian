@@ -1,0 +1,16 @@
+# Voice stack. On RK3588 board prefer:
+#   pip install /path/to/sherpa_onnx-*-aarch64.whl /path/to/sherpa_onnx_core-*-aarch64.whl
+# faster-whisper is optional fallback only.
+sherpa-onnx>=1.10.0; platform_machine == "x86_64" or platform_machine == "AMD64"
+faster-whisper==1.0.3
+ctranslate2==4.4.0
+webrtcvad==2.0.10
+numpy==1.26.4
+soundfile==0.12.1
+sounddevice==0.4.6
+requests==2.32.3
+pypinyin==0.50.0
+rapidfuzz==3.10.1
+pydub==0.25.1
+onnxruntime==1.18.1
+jiwer==3.0.4
